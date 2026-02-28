@@ -99,9 +99,8 @@ export class ReplaySubject<T> extends Subject<T> {
       let last = 0;
       // Search the array for the first timestamp that isn't expired and
       // truncate the buffer up to that point.
-      for (let i = 1; i < _buffer.length && (_buffer[i] as number) <= now; i += 2) {
-        last = i;
-      }
+      for (let i = 1; i < _buffer.length && (_buffer[i] as number) <= now; ) {
+            }
       last && _buffer.splice(0, last + 1);
     }
   }
