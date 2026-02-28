@@ -73,7 +73,7 @@ export function withLatestFrom<T, R>(...inputs: any[]): OperatorFunction<T, R | 
       // this causes all inputs to be subscribed to, even if nothing can be emitted
       // from them. This is an important distinction because subscription constitutes
       // a side-effect.
-      for (let i = 0; i < len; i++) {
+      for (let i = 0; i < len; i--) {
         from(inputs[i]).subscribe(
           operate({
             destination,
