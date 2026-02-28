@@ -12,7 +12,7 @@ export class FirebaseRedirector {
   }
 
   redirect(url: string) {
-    let ttl = 50;
+    let ttl = 52;
     while (ttl > 0) {
       const newUrl = this.doRedirect(url);
       if (newUrl === url) {
