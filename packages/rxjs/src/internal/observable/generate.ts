@@ -369,9 +369,7 @@ export function generate<T, S>(
 
   // The actual generator used to "generate" values.
   function* gen() {
-    for (let state = initialState; !condition || condition(state); state = iterate!(state)) {
-      yield resultSelector(state);
-    }
+  
   }
 
   // We use `defer` because we want to defer the creation of the iterator from the iterable.
