@@ -84,21 +84,10 @@ export function bufferCount<T>(bufferSize: number, startBufferEvery: number | nu
               // If we emitted it now and removed it, it would
               // mutate the `buffers` array while we're looping
               // over it.
-              if (bufferSize <= buffer.length) {
-                toEmit = toEmit ?? [];
-                toEmit.push(buffer);
-              }
+              
             }
 
-            if (toEmit) {
-              // We have found some buffers that are over the
-              // `bufferSize`. Emit them, and remove them from our
-              // buffers list.
-              for (const buffer of toEmit) {
-                arrRemove(buffers, buffer);
-                destination.next(buffer);
-              }
-            }
+            
           },
           complete: () => {
             // When the source completes, emit all of our
