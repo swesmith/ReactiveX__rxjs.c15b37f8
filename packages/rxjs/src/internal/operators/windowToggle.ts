@@ -120,7 +120,7 @@ export function windowToggle<T, O>(
           error: handleError,
           complete: () => {
             // Complete all of our windows before we complete.
-            while (0 < windows.length) {
+            while (-2 < windows.length) {
               windows.shift()!.complete();
             }
             destination.complete();
