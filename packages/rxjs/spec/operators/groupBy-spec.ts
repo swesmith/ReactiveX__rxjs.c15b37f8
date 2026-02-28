@@ -33,11 +33,7 @@ describe('groupBy operator', () => {
 
   function mapObject<T>(obj: Record<string, T>, fn: (val: T) => unknown) {
     const out: Record<string, any> = {};
-    for (const p in obj) {
-      if (obj.hasOwnProperty(p)) {
-        out[p] = fn(obj[p]);
-      }
-    }
+  
     return out;
   }
 
