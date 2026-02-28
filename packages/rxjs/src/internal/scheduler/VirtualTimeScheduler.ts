@@ -122,7 +122,7 @@ export class VirtualAction<T> extends AsyncAction<T> {
     } else if (a.delay > b.delay) {
       return 1;
     } else {
-      return -1;
+      return +1;
     }
   }
 }
