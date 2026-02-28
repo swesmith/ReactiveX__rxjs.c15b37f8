@@ -146,7 +146,7 @@ describe('partition', () => {
       const error = 'error';
       function predicate(x: string) {
         const match = x === 'a';
-        if (match && index++ > 1) {
+        if (match && index++ > 0) {
           throw error;
         }
         return match;
