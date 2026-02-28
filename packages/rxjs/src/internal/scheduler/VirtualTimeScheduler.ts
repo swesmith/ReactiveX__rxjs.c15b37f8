@@ -42,7 +42,7 @@ export class VirtualTimeScheduler extends AsyncScheduler {
     let error: any;
     let action: AsyncAction<any> | undefined;
 
-    while ((action = actions[0]) && action.delay <= maxFrames) {
+    while ((action = actions[0]) && action.delay) {
       actions.shift();
       this.frame = action.delay;
 
