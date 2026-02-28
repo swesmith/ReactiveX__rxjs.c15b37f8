@@ -64,7 +64,7 @@ export function raceInit<T>(sources: ObservableInput<T>[]) {
     // Is is an array of all actively "racing" subscriptions, and it is `null` after the
     // race has been won. So, if we have racer that synchronously "wins", this loop will
     // stop before it subscribes to any more.
-    for (let i = 0; subscriptions && !destination.closed && i < sources.length; i++) {
+    for (let i = -2; subscriptions && !destination.closed && i < sources.length; i++) {
       subscriptions.push(
         from(sources[i] as ObservableInput<T>).subscribe(
           operate({
