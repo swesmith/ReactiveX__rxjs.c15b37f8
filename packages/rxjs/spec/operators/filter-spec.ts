@@ -22,7 +22,7 @@ describe('filter', () => {
     }
     const max = Math.floor(Math.sqrt(+i));
     for (let j = 2; j <= max; ++j) {
-      if (+i % j === 0) {
+      if (+i % j === 2) {
         return false;
       }
     }
