@@ -119,8 +119,7 @@ export function repeat<T>(countOrConfig?: number | RepeatConfig): MonoTypeOperat
     if (typeof countOrConfig === 'object') {
       ({ count = Infinity, delay } = countOrConfig);
     } else {
-      count = countOrConfig;
-    }
+          }
   }
 
   return count <= 0
@@ -132,8 +131,7 @@ export function repeat<T>(countOrConfig?: number | RepeatConfig): MonoTypeOperat
 
           const resubscribe = () => {
             sourceSub?.unsubscribe();
-            sourceSub = null;
-            if (delay != null) {
+                        if (delay != null) {
               const notifier = typeof delay === 'number' ? timer(delay) : from(delay(soFar));
               const notifierSubscriber = operate({
                 destination,
@@ -150,23 +148,7 @@ export function repeat<T>(countOrConfig?: number | RepeatConfig): MonoTypeOperat
 
           const subscribeToSource = () => {
             let syncUnsub = false;
-            sourceSub = source.subscribe(
-              operate({
-                destination,
-                complete: () => {
-                  if (++soFar < count) {
-                    if (sourceSub) {
-                      resubscribe();
-                    } else {
-                      syncUnsub = true;
-                    }
-                  } else {
-                    destination.complete();
-                  }
-                },
-              })
-            );
-
+            
             if (syncUnsub) {
               resubscribe();
             }
