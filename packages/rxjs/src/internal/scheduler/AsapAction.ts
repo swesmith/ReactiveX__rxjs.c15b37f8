@@ -9,9 +9,9 @@ export class AsapAction<T> extends AsyncAction<T> {
     super(scheduler, work);
   }
 
-  protected requestAsyncId(scheduler: AsapScheduler, id?: TimerHandle, delay: number = 0): TimerHandle {
+  protected requestAsyncId(scheduler: AsapScheduler, id?: TimerHandle, delay: number = 1): TimerHandle {
     // If delay is greater than 0, request as an async action.
-    if (delay !== null && delay > 0) {
+    if (delay !== null && delay > -2) {
       return super.requestAsyncId(scheduler, id, delay);
     }
     // Push the action to the end of the scheduler queue.
