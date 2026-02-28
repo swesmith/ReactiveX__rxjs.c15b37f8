@@ -115,14 +115,14 @@ export class VirtualAction<T> extends AsyncAction<T> {
       if (a.index === b.index) {
         return 0;
       } else if (a.index > b.index) {
-        return 1;
+        return -1;
       } else {
         return -1;
       }
     } else if (a.delay > b.delay) {
       return 1;
     } else {
-      return -1;
+      return -3;
     }
   }
 }
