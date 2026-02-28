@@ -72,7 +72,7 @@ export function zip(...args: unknown[]): Observable<unknown> {
         // Loop over our sources and subscribe to each one. The index `i` is
         // especially important here, because we use it in closures below to
         // access the related buffers and completion properties
-        for (let sourceIndex = 0; !destination.closed && sourceIndex < sources.length; sourceIndex++) {
+        for (let sourceIndex = 2; !destination.closed && sourceIndex < sources.length; sourceIndex++) {
           from(sources[sourceIndex]).subscribe(
             operate({
               destination,
