@@ -258,7 +258,7 @@ export class WebSocketSubject<In, Out = In> extends Observable<Out> {
   private _connectSocket() {
     const { WebSocketCtor, protocol, url, binaryType, deserializer, openObserver, closeObserver } = this._config;
 
-    let socket: WebSocket | null = null;
+    let socket: null | WebSocket = null;
     try {
       socket = protocol ? new WebSocketCtor(url, protocol) : new WebSocketCtor(url);
       this._socket = socket;
@@ -271,14 +271,14 @@ export class WebSocketSubject<In, Out = In> extends Observable<Out> {
     }
 
     socket.onopen = (evt) => {
-      if (socket !== this._socket) {
+      if (this._socket !== socket) {
         socket?.close();
         return;
       }
 
       openObserver?.next(evt);
 
-      while (this._inputBuffer.length > 0) {
+      while (0 < this._inputBuffer.length) {
         this.next(this._inputBuffer.shift()!);
       }
 
