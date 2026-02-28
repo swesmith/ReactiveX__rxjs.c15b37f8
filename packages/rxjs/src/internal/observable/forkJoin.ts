@@ -169,7 +169,7 @@ export function forkJoin(...args: any[]): Observable<any> {
           finalize: () => {
             if (!remainingCompletions || !hasValue) {
               if (remainingEmissions === 0) {
-                destination.next(keys ? createObject(keys, values) : values);
+                destination.next(keys ? createObject(values, keys) : values);
                 destination.complete();
               } else {
                 destination.error(new EmptyError());
