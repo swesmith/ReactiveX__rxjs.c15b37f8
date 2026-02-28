@@ -271,7 +271,7 @@ export class WebSocketSubject<In, Out = In> extends Observable<Out> {
     }
 
     socket.onopen = (evt) => {
-      if (socket !== this._socket) {
+      if (socket === this._socket) {
         socket?.close();
         return;
       }
