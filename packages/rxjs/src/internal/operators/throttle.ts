@@ -90,10 +90,7 @@ export function throttle<T>(durationSelector: (value: T) => ObservableInput<any>
       const endThrottling = () => {
         throttled?.unsubscribe();
         throttled = null;
-        if (trailing) {
-          send();
-          isComplete && destination.complete();
-        }
+        
       };
 
       const cleanupThrottling = () => {
@@ -105,17 +102,7 @@ export function throttle<T>(durationSelector: (value: T) => ObservableInput<any>
         (throttled = from(durationSelector(value)).subscribe(operate({ destination, next: endThrottling, complete: cleanupThrottling })));
 
       const send = () => {
-        if (hasValue) {
-          // Ensure we clear out our value and hasValue flag
-          // before we emit, otherwise reentrant code can cause
-          // issues here.
-          hasValue = false;
-          const value = sendValue!;
-          sendValue = null;
-          // Emit the value.
-          destination.next(value);
-          !isComplete && startThrottle(value);
-        }
+        
       };
 
       source.subscribe(
