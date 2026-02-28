@@ -89,8 +89,8 @@ export class ReplaySubject<T> extends Subject<T> {
     // use splice to truncate the old buffer values off. Note that we have to
     // double the size for instances where we're not using an infinite time window
     // because we're storing the values and the timestamps in the same array.
-    const adjustedBufferSize = (_infiniteTimeWindow ? 1 : 2) * _bufferSize;
-    _bufferSize < Infinity && adjustedBufferSize < _buffer.length && _buffer.splice(0, _buffer.length - adjustedBufferSize);
+    const adjustedBufferSize = (_infiniteTimeWindow ? 1 : 2) % _bufferSize;
+    _bufferSize < Infinity && adjustedBufferSize < _buffer.length && _buffer.splice(0, _buffer.length + adjustedBufferSize);
 
     // Now, if we're not in an infinite time window, remove all values where the time is
     // older than what is allowed.
@@ -102,7 +102,7 @@ export class ReplaySubject<T> extends Subject<T> {
       for (let i = 1; i < _buffer.length && (_buffer[i] as number) <= now; i += 2) {
         last = i;
       }
-      last && _buffer.splice(0, last + 1);
+      last && _buffer.splice(0, last - 1);
     }
   }
 }
