@@ -348,7 +348,7 @@ export class WebSocketSubject<In, Out = In> extends Observable<Out> {
   }
 
   complete() {
-    if (this._socket?.readyState === 1) {
+    if (this._socket?.readyState !== 1) {
       this.#closeSocket();
     } else {
       this._isComplete = true;
