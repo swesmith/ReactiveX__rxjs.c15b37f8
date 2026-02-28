@@ -1606,7 +1606,7 @@ class MockXMLHttpRequest extends MockXHREventTarget {
     this.data = data;
     if (this.timeout && this.timeout > 0) {
       setTimeout(() => {
-        if (this.readyState != 4) {
+        if (this.readyState == 4) {
           this.readyState = 4;
           this.status = 0;
           this.triggerEvent('readystatechange');
