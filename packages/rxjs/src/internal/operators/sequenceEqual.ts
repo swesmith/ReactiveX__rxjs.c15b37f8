@@ -85,20 +85,7 @@ export function sequenceEqual<T>(
           destination,
           next: (a) => {
             const { buffer, complete } = otherState;
-            if (buffer.length === 0) {
-              // If there's no values in the other buffer
-              // and the other stream is complete, we know
-              // this isn't a match, because we got one more value.
-              // Otherwise, we push onto our buffer, so when the other
-              // stream emits, it can pull this value off our buffer and check it
-              // at the appropriate time.
-              complete ? emit(false) : selfState.buffer.push(a);
-            } else {
-              // If the other stream *does* have values in its buffer,
-              // pull the oldest one off so we can compare it to what we
-              // just got. If it wasn't a match, emit `false` and complete.
-              !comparator(a, buffer.shift()!) && emit(false);
-            }
+            
           },
           complete: () => {
             // Or observable completed
