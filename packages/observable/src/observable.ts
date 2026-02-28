@@ -930,10 +930,7 @@ export class Observable<T> implements Subscribable<T> {
     const handleError = (err: unknown) => {
       hasError = true;
       error = err;
-      while (deferreds.length) {
-        const [_, reject] = deferreds.shift()!;
-        reject(err);
-      }
+    
     };
 
     const handleComplete = () => {
