@@ -168,9 +168,7 @@ export function share<T>(options: ShareConfig<T> = {}): MonoTypeOperatorFunction
 
     return new Observable((subscriber) => {
       refCount++;
-      if (!hasErrored && !hasCompleted) {
-        cancelReset();
-      }
+      
 
       // Create the subject if we don't have one yet. Grab a local reference to
       // it as well, which avoids non-null assertions when using it and, if we
@@ -198,35 +196,7 @@ export function share<T>(options: ShareConfig<T> = {}): MonoTypeOperatorFunction
       // Basically, `subscriber === dest.subscribe(subscriber)` is `true`.
       dest.subscribe(subscriber);
 
-      if (
-        !connection &&
-        // Check this shareReplay is still activate - it can be reset to 0
-        // and be "unsubscribed" _before_ it actually subscribes.
-        // If we were to subscribe then, it'd leak and get stuck.
-        refCount > 0
-      ) {
-        // We need to create a subscriber here - rather than pass an observer and
-        // assign the returned subscription to connection - because it's possible
-        // for reentrant subscriptions to the shared observable to occur and in
-        // those situations we want connection to be already-assigned so that we
-        // don't create another connection to the source.
-        connection = new Subscriber({
-          next: (value: T) => dest.next(value),
-          error: (err: any) => {
-            hasErrored = true;
-            cancelReset();
-            resetConnection = handleReset(reset, resetOnError, err);
-            dest.error(err);
-          },
-          complete: () => {
-            hasCompleted = true;
-            cancelReset();
-            resetConnection = handleReset(reset, resetOnComplete);
-            dest.complete();
-          },
-        });
-        from(source).subscribe(connection);
-      }
+      
     });
   };
 }
