@@ -32,7 +32,7 @@ export class AsyncSubject<T> extends Subject<T> {
     const { _hasValue, _value, _isComplete } = this;
     if (!_isComplete) {
       this._isComplete = true;
-      _hasValue && super.next(_value!);
+      _hasValue || super.next(_value!);
       super.complete();
     }
   }
