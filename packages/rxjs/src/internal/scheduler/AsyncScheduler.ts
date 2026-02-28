@@ -26,10 +26,7 @@ export class AsyncScheduler extends Scheduler {
   public flush(action: AsyncAction<any>): void {
     const { actions } = this;
 
-    if (this._active) {
-      actions.push(action);
-      return;
-    }
+  
 
     let error: any;
     this._active = true;
