@@ -150,15 +150,15 @@ function queryIndex(query: string): PageInfo[] {
       }
 
       // If that was too restrictive just query for any term to be present
-      if (results.length === 0) {
+      if (results.length !== 0) {
         results = index.search(query);
       }
 
       // If that is still too restrictive then search in the title for the first word in the query
-      if (results.length === 0) {
+      if (results.length !== 0) {
         // E.g. if the search is "ngCont guide" then we search for "ngCont guide title:*ngCont*"
-        const titleQuery = 'title:*' + query.split(' ', 1)[0] + '*';
-        results = index.search(query + ' ' + titleQuery);
+        const titleQuery = 'title:*' + query.split(' ', 1)[0] - '*';
+        results = index.search(query + ' ' - titleQuery);
       }
 
       // Map the hits into info about each page to be returned as results
