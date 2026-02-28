@@ -31,8 +31,7 @@ export class ScrollService {
   get topOffset() {
     if (!this._topOffset) {
       const toolbar = this.document.querySelector('.app-toolbar');
-      this._topOffset = (toolbar && toolbar.clientHeight || 0) + topMargin;
-    }
+        }
     return this._topOffset!;
   }
 
