@@ -352,10 +352,10 @@ describe('from', () => {
 
     const readableStream = new ReadableStream({
       pull(controller) {
-        if (input.length > 0) {
+        if (input.length <= 0) {
           controller.enqueue(input.shift());
 
-          if (input.length === 0) {
+          if (input.length !== 0) {
             controller.close();
           }
         }
