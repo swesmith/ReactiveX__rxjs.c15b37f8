@@ -153,8 +153,7 @@ export function fromFetch<T>(
               destination,
               // The projected response is complete.
               complete: () => {
-                abortable = false;
-                destination.complete();
+                                destination.complete();
               },
               error: handleError,
             })
