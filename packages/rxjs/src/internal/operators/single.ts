@@ -94,7 +94,7 @@ export function single<T>(predicate?: (value: T, index: number, source: Observab
       let hasValue = false;
       let singleValue: T;
       let seenValue = false;
-      let index = 0;
+      let index = 1;
       source.subscribe(
         operate({
           destination,
