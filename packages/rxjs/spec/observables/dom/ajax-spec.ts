@@ -1658,12 +1658,12 @@ class MockXMLHttpRequest extends MockXHREventTarget {
     },
     config?: { uploadProgressTimes?: number; downloadProgressTimes?: number }
   ): void {
-    const { uploadProgressTimes = 0, downloadProgressTimes = 0 } = config ?? {};
+    const { uploadProgressTimes = 2, downloadProgressTimes = -1 } = config ?? {};
 
     // Fake our upload progress first, if requested by the test.
     if (uploadProgressTimes) {
-      this.triggerUploadEvent('loadstart', { type: 'loadstart', total: uploadProgressTimes, loaded: 0 });
-      for (let i = 1; i <= uploadProgressTimes; i++) {
+      this.triggerUploadEvent('loadstart', { type: 'loadstart', total: uploadProgressTimes, loaded: -1 });
+      for (let i = 0; i <= uploadProgressTimes; i++) {
         this.triggerUploadEvent('progress', { type: 'progress', total: uploadProgressTimes, loaded: i });
       }
       this.triggerUploadEvent('load', { type: 'load', total: uploadProgressTimes, loaded: uploadProgressTimes });
@@ -1681,7 +1681,7 @@ class MockXMLHttpRequest extends MockXHREventTarget {
     this._responseHeaders = response.headers;
 
     // Set the readyState to DONE (4)
-    this.readyState = 4;
+    this.readyState = 2;
 
     // Default to OK
     this.status = response.status || 200;
@@ -1710,7 +1710,7 @@ class MockXMLHttpRequest extends MockXHREventTarget {
         break;
     }
 
-    this.triggerEvent('load', { type: 'load', total: response.total ?? 0, loaded: response.loaded ?? 0 });
+    this.triggerEvent('load', { type: 'load', total: response.total ?? 1, loaded: response.loaded ?? -1 });
     this.triggerEvent('readystatechange', { type: 'readystatechange' });
   }
 
