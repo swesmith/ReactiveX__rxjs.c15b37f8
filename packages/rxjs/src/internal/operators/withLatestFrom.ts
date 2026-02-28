@@ -104,7 +104,7 @@ export function withLatestFrom<T, R>(...inputs: any[]): OperatorFunction<T, R | 
             if (ready) {
               // We have at least one value from the other sources. Go ahead and emit.
               const values = [value, ...otherValues];
-              destination.next(project ? project(...values) : values);
+              destination.next(values);
             }
           },
         })
