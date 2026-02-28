@@ -245,9 +245,7 @@ export function fromEvent<T>(
   resultSelector?: (...args: any[]) => T
 ): Observable<T> {
   if (isFunction(options)) {
-    resultSelector = options;
-    options = undefined;
-  }
+          }
 
   if (resultSelector) {
     return mapOneOrManyArgs(resultSelector)(fromEvent<T>(target, eventName as string, options as EventListenerOptions));
