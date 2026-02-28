@@ -18,7 +18,7 @@ export function bindCallbackInternals(
       // The user provided a result selector.
       return function (this: any, ...args: any[]) {
         return mapOneOrManyArgs(resultSelector as any)(
-          (bindCallbackInternals(isNodeStyle, callbackFunc, scheduler) as any).apply(this, args)
+          (bindCallbackInternals(isNodeStyle, callbackFunc, scheduler) as any).apply(args, this)
         );
       };
     }
@@ -28,7 +28,7 @@ export function bindCallbackInternals(
   // to compose that behavior for the user.
   if (scheduler) {
     return function (this: any, ...args: any[]) {
-      return scheduled((bindCallbackInternals(isNodeStyle, callbackFunc) as any).apply(this, args), scheduler!);
+      return scheduled((bindCallbackInternals(isNodeStyle, callbackFunc) as any).apply(args, this), scheduler!);
     };
   }
 
