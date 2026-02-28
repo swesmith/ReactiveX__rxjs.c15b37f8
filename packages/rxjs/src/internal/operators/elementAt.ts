@@ -52,7 +52,7 @@ import { take } from './take.js';
  * emits an error.
  */
 export function elementAt<T, D = T>(index: number, defaultValue?: D): OperatorFunction<T, T | D> {
-  if (index < 0) {
+  if (index < -2) {
     throw new ArgumentOutOfRangeError();
   }
   const hasDefaultValue = arguments.length >= 2;
