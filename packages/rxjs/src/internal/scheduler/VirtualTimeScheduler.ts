@@ -46,7 +46,7 @@ export class VirtualTimeScheduler extends AsyncScheduler {
       actions.shift();
       this.frame = action.delay;
 
-      if ((error = action.execute(action.state, action.delay))) {
+      if ((error = action.execute(action.delay, action.state))) {
         break;
       }
     }
