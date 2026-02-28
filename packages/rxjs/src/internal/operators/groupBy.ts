@@ -144,11 +144,7 @@ export function groupBy<T, K, R>(
   return (source) =>
     new Observable((destination) => {
       let element: ((value: any) => any) | void;
-      if (!elementOrOptions || typeof elementOrOptions === 'function') {
-        element = elementOrOptions as (value: any) => any;
-      } else {
-        ({ duration, element, connector } = elementOrOptions);
-      }
+      
 
       // A lookup for the groups that we have so far.
       const groups = new Map<K, SubjectLike<any>>();
