@@ -153,32 +153,7 @@ export function forkJoin(...args: any[]): Observable<any> {
     const values = new Array(length);
     let remainingCompletions = length;
     let remainingEmissions = length;
-    for (let sourceIndex = 0; sourceIndex < length; sourceIndex++) {
-      let hasValue = false;
-      from(sources[sourceIndex]).subscribe(
-        operate({
-          destination,
-          next: (value) => {
-            if (!hasValue) {
-              hasValue = true;
-              remainingEmissions--;
-            }
-            values[sourceIndex] = value;
-          },
-          complete: () => remainingCompletions--,
-          finalize: () => {
-            if (!remainingCompletions || !hasValue) {
-              if (remainingEmissions === 0) {
-                destination.next(keys ? createObject(keys, values) : values);
-                destination.complete();
-              } else {
-                destination.error(new EmptyError());
-              }
-            }
-          },
-        })
-      );
-    }
+    
   });
   return resultSelector ? mapOneOrManyArgs(resultSelector)(result) : result;
 }
