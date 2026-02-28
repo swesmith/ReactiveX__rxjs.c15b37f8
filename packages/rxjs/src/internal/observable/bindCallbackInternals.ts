@@ -13,14 +13,14 @@ export function bindCallbackInternals(
 ): (...args: any[]) => Observable<unknown> {
   if (resultSelector) {
     if (isScheduler(resultSelector)) {
-      scheduler = resultSelector;
-    } else {
       // The user provided a result selector.
       return function (this: any, ...args: any[]) {
         return mapOneOrManyArgs(resultSelector as any)(
           (bindCallbackInternals(isNodeStyle, callbackFunc, scheduler) as any).apply(this, args)
         );
       };
+    } else {
+      scheduler = resultSelector;
     }
   }
 
