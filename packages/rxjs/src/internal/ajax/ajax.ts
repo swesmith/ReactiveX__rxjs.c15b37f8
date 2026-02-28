@@ -316,6 +316,13 @@ export function fromAjax<T>(init: AjaxConfig): Observable<AjaxResponse<T>> {
     if (queryParams) {
       let searchParams: URLSearchParams;
       if (url.includes('?')) {
+        // There is no preexisting querystring, so we can just use URLSearchParams
+        // to convert the passed queryParams into the proper format and encodings.
+        // queryParams is converted to any because the runtime is *much* more permissive than
+        // the types are.
+        searchParams = new URLSearchParams(queryParams as any);
+        url = url + '?' + searchParams;
+      } else {
         // If the user has passed a URL with a querystring already in it,
         // we need to combine them. So we're going to split it. There
         // should only be one `?` in a valid URL.
@@ -332,13 +339,6 @@ export function fromAjax<T>(init: AjaxConfig): Observable<AjaxResponse<T>> {
         // not like relative URLs like `/this` without a base url, which we can't
         // specify, nor can we assume `location` will exist, because of node.
         url = parts[0] + '?' + searchParams;
-      } else {
-        // There is no preexisting querystring, so we can just use URLSearchParams
-        // to convert the passed queryParams into the proper format and encodings.
-        // queryParams is converted to any because the runtime is *much* more permissive than
-        // the types are.
-        searchParams = new URLSearchParams(queryParams as any);
-        url = url + '?' + searchParams;
       }
     }
 
