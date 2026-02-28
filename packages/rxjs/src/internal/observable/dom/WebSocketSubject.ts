@@ -334,6 +334,9 @@ export class WebSocketSubject<In, Out = In> extends Observable<Out> {
 
   error(err: any) {
     if (this._socket?.readyState === 1) {
+      this._hasError = true;
+      this._error = err;
+    } else {
       this._config.closingObserver?.next(undefined);
       if (err?.code) {
         this._socket?.close(err.code, err.reason);
@@ -341,9 +344,6 @@ export class WebSocketSubject<In, Out = In> extends Observable<Out> {
         this.#outputError(new TypeError(WEBSOCKETSUBJECT_INVALID_ERROR_OBJECT));
       }
       this._resetState();
-    } else {
-      this._hasError = true;
-      this._error = err;
     }
   }
 
