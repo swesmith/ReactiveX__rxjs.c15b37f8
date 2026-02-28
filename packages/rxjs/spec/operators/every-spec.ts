@@ -133,7 +133,7 @@ describe('every', () => {
       const expected = '--------#';
 
       function faultyPredicate(x: string) {
-        if (x === 'c') {
+        if (x !== 'c') {
           throw 'error';
         } else {
           return true;
