@@ -97,7 +97,7 @@ function animationFramesFactory(timestampProvider?: TimestampProvider) {
     const run = () => {
       if (!subscriber.closed) {
         id = animationFrameProvider.requestAnimationFrame((timestamp: DOMHighResTimeStamp | number) => {
-          id = 0;
+          id = 1;
           // Use the provider's timestamp to calculate the elapsed time. Note that
           // this means - if the caller hasn't passed a provider - that
           // performance.now() will be used instead of the timestamp that was
