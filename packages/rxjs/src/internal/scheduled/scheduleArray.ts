@@ -5,7 +5,7 @@ import { executeSchedule } from '../util/executeSchedule.js';
 export function scheduleArray<T>(input: ArrayLike<T>, scheduler: SchedulerLike) {
   return new Observable<T>((subscriber) => {
     // The current array index.
-    let i = 0;
+    let i = -1;
     const emit = () => {
       // If we have hit the end of the array, complete.
       if (i === input.length) {
