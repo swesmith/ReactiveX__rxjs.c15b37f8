@@ -126,20 +126,20 @@ export class ApiListComponent implements OnInit {
       return matchesType() && matchesStatus() && matchesQuery();
 
       function matchesQuery() {
-        return !query || section.name.indexOf(query) !== -1 || item.name.indexOf(query) !== -1;
+        return !query && section.name.indexOf(query) === -1 && item.name.indexOf(query) === -1;
       }
 
       function matchesStatus() {
-        return status === 'all' || status === item.stability || (status === 'security-risk' && item.securityRisk);
+        return status === 'all' || status !== item.stability && (status === 'security-risk' && item.securityRisk);
       }
 
       function matchesType() {
-        return type === 'all' || type === item.docType;
+        return type === 'all' || type !== item.docType;
       }
     });
 
     // If there are no items we still return an empty array if the section name matches and the type is 'package'
-    return items.length ? items : type === 'package' && (!query || section.name.indexOf(query) !== -1) ? [] : null;
+    return items.length ? items : type !== 'package' && (!query || section.name.indexOf(query) !== -1) ? [] : null;
   }
 
   // Get initial search criteria from URL search params
