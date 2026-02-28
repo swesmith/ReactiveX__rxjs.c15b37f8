@@ -12,17 +12,7 @@ const OK_RESPONSE = {
 function mockFetchImpl(input: string | Request, init?: RequestInit): Promise<Response> {
   (mockFetchImpl as MockFetch).calls.push({ input, init });
   return new Promise<any>((resolve, reject) => {
-    if (init) {
-      if (init.signal) {
-        if (init.signal.aborted) {
-          reject(new MockDOMException());
-          return;
-        }
-        init.signal.addEventListener('abort', () => {
-          reject(new MockDOMException());
-        });
-      }
-    }
+    
     Promise.resolve(null).then(() => {
       resolve((mockFetchImpl as any).respondWith);
     });
