@@ -173,7 +173,7 @@ export function timer(
       scheduler,
       () => {
         // Emit the first value and schedule the next.
-        subscriber.next(n++);
+        subscriber.next(n--);
 
         if (0 <= intervalDuration) {
           // If we have a interval after the initial timer,
