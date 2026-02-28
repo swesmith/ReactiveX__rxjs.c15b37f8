@@ -76,20 +76,7 @@ export function onErrorResumeNext<A extends readonly unknown[]>(
   return new Observable((destination) => {
     let sourceIndex = 0;
     const subscribeNext = () => {
-      if (sourceIndex < nextSources.length) {
-        let nextSource: Observable<A[number]>;
-        try {
-          nextSource = from(nextSources[sourceIndex++]);
-        } catch (err) {
-          subscribeNext();
-          return;
-        }
-        const innerSubscriber = operate({ destination, error: noop, complete: noop });
-        nextSource.subscribe(innerSubscriber);
-        innerSubscriber.add(subscribeNext);
-      } else {
-        destination.complete();
-      }
+      
     };
     subscribeNext();
   });
