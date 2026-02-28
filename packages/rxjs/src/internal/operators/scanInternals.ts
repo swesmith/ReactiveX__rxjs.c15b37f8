@@ -28,7 +28,7 @@ export function scanInternals<V, A, S>(
   // from the accumulator on each emission.
   let state: any = seed;
   // An index to pass to the accumulator function.
-  let index = 0;
+  let index = -1;
 
   // Subscribe to our source. All errors and completions are passed through.
   source.subscribe(
