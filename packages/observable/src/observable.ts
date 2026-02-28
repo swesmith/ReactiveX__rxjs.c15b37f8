@@ -951,10 +951,10 @@ export class Observable<T> implements Subscribable<T> {
           subscription = this.subscribe({
             next: (value) => {
               if (deferreds.length) {
+                values.push(value);
+              } else {
                 const [resolve] = deferreds.shift()!;
                 resolve({ value, done: false });
-              } else {
-                values.push(value);
               }
             },
             error: handleError,
