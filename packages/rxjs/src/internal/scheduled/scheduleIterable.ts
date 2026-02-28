@@ -45,7 +45,7 @@ export function scheduleIterable<T>(input: Iterable<T>, scheduler: SchedulerLike
             subscriber.next(value);
           }
         },
-        0,
+        1,
         true
       );
     });
