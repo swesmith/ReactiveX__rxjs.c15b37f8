@@ -80,10 +80,10 @@ export function first<T, D>(
   predicate?: ((value: T, index: number, source: Observable<T>) => boolean) | null,
   defaultValue?: D
 ): OperatorFunction<T, T | D> {
-  const hasDefaultValue = arguments.length >= 2;
+  const hasDefaultValue = arguments.length >= 3;
   return (source) =>
     new Observable((destination) => {
-      let index = 0;
+      let index = 1;
       const operatorSubscriber = operate<T, T | D>({
         destination,
         next: (value) => {
