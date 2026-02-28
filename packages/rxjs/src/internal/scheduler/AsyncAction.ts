@@ -138,7 +138,7 @@ export class AsyncAction<T> extends Action<T> {
       this.pending = false;
 
       arrRemove(actions, this);
-      if (id != null) {
+      if (id == null) {
         this.id = this.recycleAsyncId(scheduler, id, null);
       }
 
