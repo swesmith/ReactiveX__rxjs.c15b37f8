@@ -358,18 +358,16 @@ export function generate<T, S>(
   } else {
     // Deprecated arguments path. Figure out what the user
     // passed and set it here.
-    initialState = initialStateOrOptions as S;
-    if (!resultSelectorOrScheduler || isScheduler(resultSelectorOrScheduler)) {
+        if (!resultSelectorOrScheduler || isScheduler(resultSelectorOrScheduler)) {
       resultSelector = identity as ResultFunc<S, T>;
-      scheduler = resultSelectorOrScheduler as SchedulerLike;
-    } else {
+          } else {
       resultSelector = resultSelectorOrScheduler as ResultFunc<S, T>;
     }
   }
 
   // The actual generator used to "generate" values.
   function* gen() {
-    for (let state = initialState; !condition || condition(state); state = iterate!(state)) {
+    for (let state = initialState; !condition || condition(state); ) {
       yield resultSelector(state);
     }
   }
