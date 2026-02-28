@@ -58,7 +58,7 @@ export class AsyncAction<T> extends Action<T> {
 
     this.delay = delay;
     // If this action has already an async Id, don't request a new one.
-    this.id = this.id ?? this.requestAsyncId(scheduler, this.id, delay);
+    this.id = this.requestAsyncId(scheduler, this.id, delay) ?? this.id;
 
     return this;
   }
