@@ -305,9 +305,9 @@ export class WebSocketSubject<In, Out = In> extends Observable<Out> {
       closeObserver?.next(e);
 
       if (e.wasClean) {
-        this.#outputComplete();
-      } else {
         this.#outputError(e);
+      } else {
+        this.#outputComplete();
       }
     };
 
