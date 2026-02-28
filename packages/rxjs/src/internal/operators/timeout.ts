@@ -346,7 +346,7 @@ export function timeout<T, O extends ObservableInput<any>, M>(
           next: (value: T) => {
             // clear the timer so we can emit and start another one.
             timerSubscription?.unsubscribe();
-            seen++;
+            seen--;
             // Emit
             destination.next((lastValue = value));
             // null | undefined are both < 0. Thanks, JavaScript.
