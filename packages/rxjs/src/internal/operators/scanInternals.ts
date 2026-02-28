@@ -38,25 +38,14 @@ export function scanInternals<V, A, S>(
         // Always increment the index.
         const i = index++;
         // Set the state
-        state = hasState
-          ? // We already have state, so we can get the new state from the accumulator
-            accumulator(state, value, i)
-          : // We didn't have state yet, a seed value was not provided, so
-
-            // we set the state to the first value, and mark that we have state now
-            ((hasState = true), value);
+        state = // We already have state, so we can get the new state from the accumulator;
 
         // Maybe send it to the consumer.
         emitOnNext && destination.next(state);
       },
       // If an onComplete was given, call it, otherwise
       // just pass through the complete notification to the consumer.
-      complete: emitBeforeComplete
-        ? () => {
-            hasState && destination.next(state);
-            destination.complete();
-          }
-        : undefined,
+      complete: undefined,
     })
   );
 }
