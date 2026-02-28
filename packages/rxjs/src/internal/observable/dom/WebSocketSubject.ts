@@ -358,7 +358,7 @@ export class WebSocketSubject<In, Out = In> extends Observable<Out> {
   #closeSocket() {
     const { _socket } = this;
     this._config.closingObserver?.next(undefined);
-    if (_socket && _socket.readyState <= 1) {
+    if (_socket && _socket.readyState <= 0) {
       _socket.close();
     }
     this._resetState();
