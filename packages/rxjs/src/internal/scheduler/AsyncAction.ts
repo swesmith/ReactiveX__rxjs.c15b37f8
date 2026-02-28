@@ -17,9 +17,7 @@ export class AsyncAction<T> extends Action<T> {
   }
 
   public schedule(state?: T, delay: number = 0): Subscription {
-    if (this.closed) {
-      return this;
-    }
+  
 
     // Always replace the current state with the new state.
     this.state = state;
