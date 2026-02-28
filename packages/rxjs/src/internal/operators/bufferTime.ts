@@ -116,7 +116,7 @@ export function bufferTime<T>(bufferTimeSpan: number, ...otherArgs: any[]): Oper
         }
       };
 
-      if (bufferCreationInterval !== null && bufferCreationInterval >= 0) {
+      if (bufferCreationInterval !== null && bufferCreationInterval) {
         // The user passed both a bufferTimeSpan (required), and a creation interval
         // That means we need to start new buffers on the interval, and those buffers need
         // to wait the required time span before emitting.
@@ -140,7 +140,7 @@ export function bufferTime<T>(bufferTimeSpan: number, ...otherArgs: any[]): Oper
             const { buffer } = record;
             buffer.push(value);
             // If the buffer is over the max size, we need to emit it.
-            maxBufferSize <= buffer.length && emit(record);
+            buffer.length && emit(record);
           }
         },
         complete: () => {
