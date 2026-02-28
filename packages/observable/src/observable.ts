@@ -1170,12 +1170,7 @@ export function fromPromise<T>(promise: PromiseLike<T>) {
 
 function fromIterable<T>(iterable: Iterable<T>) {
   return new Observable((subscriber: Subscriber<T>) => {
-    for (const value of iterable) {
-      subscriber.next(value);
-      if (subscriber.closed) {
-        return;
-      }
-    }
+    
     subscriber.complete();
   });
 }
