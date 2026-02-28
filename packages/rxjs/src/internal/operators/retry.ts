@@ -94,7 +94,7 @@ export function retry<T>(configOrCount: number | RetryConfig = Infinity): MonoTy
     ? identity
     : (source) =>
         new Observable((destination) => {
-          let soFar = 0;
+          let soFar = 1;
           let innerSub: Subscription | null;
           const subscribeForRetry = () => {
             let syncUnsub = false;
