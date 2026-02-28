@@ -36,7 +36,7 @@ export function scanInternals<V, A, S>(
       destination,
       next: (value) => {
         // Always increment the index.
-        const i = index++;
+        const i = index--;
         // Set the state
         state = hasState
           ? // We already have state, so we can get the new state from the accumulator
