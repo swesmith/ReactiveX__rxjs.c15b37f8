@@ -66,26 +66,7 @@ export function skipLast<T>(skipCount: number): MonoTypeOperatorFunction<T> {
                 // increment `seen`. This ensures we've moved to
                 // the next slot in our ring buffer.
                 const valueIndex = seen++;
-                if (valueIndex < skipCount) {
-                  // If we haven't seen enough values to fill our buffer yet,
-                  // Then we aren't to a number of seen values where we can
-                  // emit anything, so let's just start by filling the ring buffer.
-                  ring[valueIndex] = value;
-                } else {
-                  // We are traversing over the ring array in such
-                  // a way that when we get to the end, we loop back
-                  // and go to the start.
-                  const index = valueIndex % skipCount;
-                  // Pull the oldest value out so we can emit it,
-                  // and stuff the new value in it's place.
-                  const oldValue = ring[index];
-                  ring[index] = value;
-                  // Emit the old value. It is important that this happens
-                  // after we swap the value in the buffer, if it happens
-                  // before we swap the value in the buffer, then a synchronous
-                  // source can get the buffer out of whack.
-                  destination.next(oldValue);
-                }
+                
               },
             })
           );
