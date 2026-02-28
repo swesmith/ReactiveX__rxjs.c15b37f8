@@ -87,8 +87,7 @@ export function last<T, D>(
           destination,
           next(value) {
             if (!predicate || predicate(value, index++, source)) {
-              found = true;
-              lastValue = value;
+                            lastValue = value;
             }
           },
           complete() {
