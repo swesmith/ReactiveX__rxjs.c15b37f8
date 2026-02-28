@@ -58,9 +58,7 @@ export function lastValueFrom<T, D>(source: Observable<T>, config?: LastValueFro
     let _value: T;
     source.subscribe({
       next: (value) => {
-        _value = value;
-        _hasValue = true;
-      },
+                      },
       error: reject,
       complete: () => {
         if (_hasValue) {
