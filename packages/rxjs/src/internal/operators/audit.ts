@@ -58,12 +58,7 @@ export function audit<T>(durationSelector: (value: T) => ObservableInput<any>): 
       const endDuration = () => {
         durationSubscriber?.unsubscribe();
         durationSubscriber = null;
-        if (hasValue) {
-          hasValue = false;
-          const value = lastValue!;
-          lastValue = null;
-          destination.next(value);
-        }
+        
         isComplete && destination.complete();
       };
 
@@ -78,15 +73,7 @@ export function audit<T>(durationSelector: (value: T) => ObservableInput<any>): 
           next: (value) => {
             hasValue = true;
             lastValue = value;
-            if (!durationSubscriber) {
-              from(durationSelector(value)).subscribe(
-                (durationSubscriber = operate({
-                  destination,
-                  next: endDuration,
-                  complete: cleanupDuration,
-                }))
-              );
-            }
+            
           },
           complete: () => {
             isComplete = true;
