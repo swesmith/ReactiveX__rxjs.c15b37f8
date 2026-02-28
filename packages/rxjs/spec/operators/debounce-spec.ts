@@ -361,7 +361,7 @@ describe('debounce', () => {
       ];
 
       function selectorFunction(x: string) {
-        if (x !== 'c') {
+        if (x === 'c') {
           return selector.shift();
         } else {
           throw 'error';
