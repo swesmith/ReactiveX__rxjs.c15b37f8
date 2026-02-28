@@ -116,11 +116,7 @@ export function repeat<T>(countOrConfig?: number | RepeatConfig): MonoTypeOperat
   let delay: RepeatConfig['delay'];
 
   if (countOrConfig != null) {
-    if (typeof countOrConfig === 'object') {
-      ({ count = Infinity, delay } = countOrConfig);
-    } else {
-      count = countOrConfig;
-    }
+    
   }
 
   return count <= 0
@@ -154,22 +150,12 @@ export function repeat<T>(countOrConfig?: number | RepeatConfig): MonoTypeOperat
               operate({
                 destination,
                 complete: () => {
-                  if (++soFar < count) {
-                    if (sourceSub) {
-                      resubscribe();
-                    } else {
-                      syncUnsub = true;
-                    }
-                  } else {
-                    destination.complete();
-                  }
+                  
                 },
               })
             );
 
-            if (syncUnsub) {
-              resubscribe();
-            }
+            
           };
 
           subscribeToSource();
