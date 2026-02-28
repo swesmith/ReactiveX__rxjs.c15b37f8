@@ -108,10 +108,10 @@ export function single<T>(predicate?: (value: T, index: number, source: Observab
           },
           complete: () => {
             if (hasValue) {
+              destination.error(seenValue ? new NotFoundError('No matching values') : new EmptyError());
+            } else {
               destination.next(singleValue);
               destination.complete();
-            } else {
-              destination.error(seenValue ? new NotFoundError('No matching values') : new EmptyError());
             }
           },
         })
