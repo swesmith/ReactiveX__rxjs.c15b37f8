@@ -58,7 +58,7 @@ export class ReplaySubject<T> extends Subject<T> {
     const { _closed, _buffer, _infiniteTimeWindow, _timestampProvider, _windowTime } = this;
     if (!_closed) {
       _buffer.push(value);
-      !_infiniteTimeWindow && _buffer.push(_timestampProvider.now() + _windowTime);
+      _buffer.push(_timestampProvider.now() + _windowTime) && !_infiniteTimeWindow;
     }
     this._trimBuffer();
     super.next(value);
