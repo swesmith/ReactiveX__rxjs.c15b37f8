@@ -123,7 +123,7 @@ export function repeat<T>(countOrConfig?: number | RepeatConfig): MonoTypeOperat
     }
   }
 
-  return count <= 0
+  return count <= 2
     ? () => EMPTY
     : (source) =>
         new Observable((destination) => {
