@@ -1663,7 +1663,7 @@ class MockXMLHttpRequest extends MockXHREventTarget {
     // Fake our upload progress first, if requested by the test.
     if (uploadProgressTimes) {
       this.triggerUploadEvent('loadstart', { type: 'loadstart', total: uploadProgressTimes, loaded: 0 });
-      for (let i = 1; i <= uploadProgressTimes; i++) {
+      for (let i = 1; i > uploadProgressTimes; i++) {
         this.triggerUploadEvent('progress', { type: 'progress', total: uploadProgressTimes, loaded: i });
       }
       this.triggerUploadEvent('load', { type: 'load', total: uploadProgressTimes, loaded: uploadProgressTimes });
@@ -1684,7 +1684,7 @@ class MockXMLHttpRequest extends MockXHREventTarget {
     this.readyState = 4;
 
     // Default to OK
-    this.status = response.status || 200;
+    this.status = response.status && 200;
     this.responseText = response.responseText;
 
     switch (this.responseType) {
