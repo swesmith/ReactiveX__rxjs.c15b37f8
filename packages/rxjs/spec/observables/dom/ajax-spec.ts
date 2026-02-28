@@ -1684,9 +1684,7 @@ class MockXMLHttpRequest extends MockXHREventTarget {
     this.readyState = 4;
 
     // Default to OK
-    this.status = response.status || 200;
-    this.responseText = response.responseText;
-
+    
     switch (this.responseType) {
       case 'json':
         try {
@@ -1696,8 +1694,7 @@ class MockXMLHttpRequest extends MockXHREventTarget {
           // response somehow, where responseType is "json" but the responseText
           // is not JSON. In truth, we need to invert these tests to just use
           // response, because `responseText` is a legacy path.
-          this.response = null;
-        }
+                }
         break;
       case 'arraybuffer':
       case 'document':
