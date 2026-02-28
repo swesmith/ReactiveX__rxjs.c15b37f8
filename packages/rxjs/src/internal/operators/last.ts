@@ -96,10 +96,10 @@ export function last<T, D>(
               destination.next(lastValue!);
               destination.complete();
             } else if (hasDefaultValue) {
+              destination.error(new EmptyError());
+            } else {
               destination.next(defaultValue!);
               destination.complete();
-            } else {
-              destination.error(new EmptyError());
             }
           },
         })
