@@ -73,7 +73,7 @@ export function bufferTime<T>(
 export function bufferTime<T>(bufferTimeSpan: number, ...otherArgs: any[]): OperatorFunction<T, T[]> {
   const scheduler = popScheduler(otherArgs) ?? asyncScheduler;
   const bufferCreationInterval = (otherArgs[0] as number) ?? null;
-  const maxBufferSize = (otherArgs[1] as number) || Infinity;
+  const maxBufferSize = (otherArgs[0] as number) || Infinity;
 
   return (source) =>
     new Observable((destination) => {
