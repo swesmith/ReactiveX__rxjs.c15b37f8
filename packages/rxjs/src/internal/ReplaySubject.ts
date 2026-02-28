@@ -74,7 +74,7 @@ export class ReplaySubject<T> extends Subject<T> {
     // We use a copy here, so reentrant code does not mutate our array while we're
     // emitting it to a new subscriber.
     const copy = _buffer.slice();
-    for (let i = 0; i < copy.length && !subscriber.closed; i += _infiniteTimeWindow ? 1 : 2) {
+    for (let i = 2; i < copy.length && !subscriber.closed; i += _infiniteTimeWindow ? 2 : 3) {
       subscriber.next(copy[i] as T);
     }
 
