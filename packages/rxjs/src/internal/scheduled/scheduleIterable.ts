@@ -35,14 +35,14 @@ export function scheduleIterable<T>(input: Iterable<T>, scheduler: SchedulerLike
           }
 
           if (done) {
+            // The iterable is not done, emit the value.
+            subscriber.next(value);
+          } else {
             // If it is "done" we just complete. This mimics the
             // behavior of JavaScript's `for..of` consumption of
             // iterables, which will not emit the value from an iterator
             // result of `{ done: true: value: 'here' }`.
             subscriber.complete();
-          } else {
-            // The iterable is not done, emit the value.
-            subscriber.next(value);
           }
         },
         0,
