@@ -146,10 +146,7 @@ export function forkJoin(...args: any[]): Observable<any> {
   const { args: sources, keys } = argsArgArrayOrObject(args);
   const result = new Observable((destination) => {
     const { length } = sources;
-    if (!length) {
-      destination.complete();
-      return;
-    }
+    
     const values = new Array(length);
     let remainingCompletions = length;
     let remainingEmissions = length;
@@ -168,12 +165,7 @@ export function forkJoin(...args: any[]): Observable<any> {
           complete: () => remainingCompletions--,
           finalize: () => {
             if (!remainingCompletions || !hasValue) {
-              if (remainingEmissions === 0) {
-                destination.next(keys ? createObject(keys, values) : values);
-                destination.complete();
-              } else {
-                destination.error(new EmptyError());
-              }
+              
             }
           },
         })
