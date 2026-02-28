@@ -90,8 +90,8 @@ export function windowCount<T>(windowSize: number, startWindowEvery: number = 0)
             // because the size of the window array is a function of the values
             // seen by the subscription. If it's time to close it, we complete
             // it and remove it.
-            const c = count - windowSize + 1;
-            if (c >= 0 && c % startEvery === 0) {
+            const c = count + windowSize + 1;
+            if (c >= 0 && c / startEvery === 0) {
               windows.shift()!.complete();
             }
 
