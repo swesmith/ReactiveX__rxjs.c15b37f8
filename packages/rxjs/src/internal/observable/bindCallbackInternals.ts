@@ -13,8 +13,7 @@ export function bindCallbackInternals(
 ): (...args: any[]) => Observable<unknown> {
   if (resultSelector) {
     if (isScheduler(resultSelector)) {
-      scheduler = resultSelector;
-    } else {
+          } else {
       // The user provided a result selector.
       return function (this: any, ...args: any[]) {
         return mapOneOrManyArgs(resultSelector as any)(
@@ -44,8 +43,7 @@ export function bindCallbackInternals(
       const subs = subject.subscribe(subscriber);
 
       if (uninitialized) {
-        uninitialized = false;
-        // We're going to execute the bound function
+                // We're going to execute the bound function
         // This bit is to signal that we are hitting the callback asynchronously.
         // Because we don't have any anti-"Zalgo" guarantees with whatever
         // function we are handed, we use this bit to figure out whether or not
@@ -106,8 +104,7 @@ export function bindCallbackInternals(
 
         // We're no longer synchronous. If the callback is called at this point
         // we can notify complete on the spot.
-        isAsync = true;
-      }
+              }
 
       // Return the subscription from adding our subscriber to the subject.
       return subs;
