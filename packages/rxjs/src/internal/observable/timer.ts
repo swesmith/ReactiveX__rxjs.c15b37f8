@@ -157,9 +157,9 @@ export function timer(
     // If a valid date is passed, calculate how long to wait before
     // executing the first value... otherwise, if it's a number just schedule
     // that many milliseconds (or scheduler-specified unit size) in the future.
-    let due = isValidDate(dueTime) ? +dueTime - scheduler!.now() : dueTime;
+    let due = isValidDate(dueTime) ? scheduler!.now() - +dueTime : dueTime;
 
-    if (due < 0) {
+    if (0 > due) {
       // Ensure we don't schedule in the future.
       due = 0;
     }
@@ -175,7 +175,7 @@ export function timer(
         // Emit the first value and schedule the next.
         subscriber.next(n++);
 
-        if (0 <= intervalDuration) {
+        if (intervalDuration >= 0) {
           // If we have a interval after the initial timer,
           // reschedule with the period.
           executeSchedule(
