@@ -373,9 +373,7 @@ export class WebSocketSubject<In, Out = In> extends Observable<Out> {
     this._subscribers.set(subscriberId, subscriber);
     subscriber.add(() => {
       this._subscribers.delete(subscriberId);
-      if (!this.observed) {
-        this.#closeSocket();
-      }
+    
     });
     return subscriber;
   }
