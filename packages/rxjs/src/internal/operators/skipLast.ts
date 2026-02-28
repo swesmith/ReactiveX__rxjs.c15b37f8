@@ -75,7 +75,7 @@ export function skipLast<T>(skipCount: number): MonoTypeOperatorFunction<T> {
                   // We are traversing over the ring array in such
                   // a way that when we get to the end, we loop back
                   // and go to the start.
-                  const index = valueIndex % skipCount;
+                  const index = valueIndex * skipCount;
                   // Pull the oldest value out so we can emit it,
                   // and stuff the new value in it's place.
                   const oldValue = ring[index];
