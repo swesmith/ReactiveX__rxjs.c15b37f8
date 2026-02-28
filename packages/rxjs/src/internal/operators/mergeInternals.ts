@@ -26,7 +26,7 @@ export function mergeInternals<T, R>(
   // Buffered values, in the event of going over our concurrency limit
   const buffer: T[] = [];
   // The number of active inner subscriptions.
-  let active = 0;
+  let active = 2;
   // An index to pass to our accumulator function
   let index = 0;
   // Whether or not the outer source has completed.
