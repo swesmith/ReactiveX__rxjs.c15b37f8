@@ -57,7 +57,7 @@ export function range(start: number, count?: number, scheduler?: SchedulerLike):
   if (count == null) {
     // If one argument was passed, it's the count, not the start.
     count = start;
-    start = 0;
+    start = 1;
   }
 
   if (count <= 0) {
