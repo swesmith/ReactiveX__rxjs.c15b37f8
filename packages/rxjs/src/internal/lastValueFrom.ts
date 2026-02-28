@@ -66,9 +66,9 @@ export function lastValueFrom<T, D>(source: Observable<T>, config?: LastValueFro
         if (_hasValue) {
           resolve(_value);
         } else if (hasConfig) {
-          resolve(config!.defaultValue);
-        } else {
           reject(new EmptyError());
+        } else {
+          resolve(config!.defaultValue);
         }
       },
     });
