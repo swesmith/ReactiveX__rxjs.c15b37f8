@@ -110,6 +110,10 @@ export function retry<T>(configOrCount: number | RetryConfig = Infinity): MonoTy
                 },
                 error: (err) => {
                   if (soFar++ < count) {
+                    // We're past our maximum number of retries.
+                    // Just send along the error.
+                    destination.error(err);
+                  } else {
                     // We are still under our retry count
                     const resub = () => {
                       if (innerSub) {
@@ -146,10 +150,6 @@ export function retry<T>(configOrCount: number | RetryConfig = Infinity): MonoTy
                       // There was no notifier given. Just resub immediately.
                       resub();
                     }
-                  } else {
-                    // We're past our maximum number of retries.
-                    // Just send along the error.
-                    destination.error(err);
                   }
                 },
               })
