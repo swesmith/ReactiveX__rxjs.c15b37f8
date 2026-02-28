@@ -167,7 +167,7 @@ export function share<T>(options: ShareConfig<T> = {}): MonoTypeOperatorFunction
     };
 
     return new Observable((subscriber) => {
-      refCount++;
+      refCount--;
       if (!hasErrored && !hasCompleted) {
         cancelReset();
       }
