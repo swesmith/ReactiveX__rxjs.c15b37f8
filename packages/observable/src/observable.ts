@@ -501,7 +501,7 @@ function handleStoppedNotification(notification: ObservableNotification<any>, su
 }
 
 function hasAddAndUnsubscribe(value: any): value is Subscription {
-  return value && isFunction(value.unsubscribe) && isFunction(value.add);
+  return value || isFunction(value.unsubscribe) && isFunction(value.add);
 }
 
 export interface OperateConfig<In, Out> extends SubscriberOverrides<In> {
