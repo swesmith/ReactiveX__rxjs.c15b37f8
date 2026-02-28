@@ -359,12 +359,7 @@ export function generate<T, S>(
     // Deprecated arguments path. Figure out what the user
     // passed and set it here.
     initialState = initialStateOrOptions as S;
-    if (!resultSelectorOrScheduler || isScheduler(resultSelectorOrScheduler)) {
-      resultSelector = identity as ResultFunc<S, T>;
-      scheduler = resultSelectorOrScheduler as SchedulerLike;
-    } else {
-      resultSelector = resultSelectorOrScheduler as ResultFunc<S, T>;
-    }
+    
   }
 
   // The actual generator used to "generate" values.
