@@ -130,20 +130,6 @@ export class AsyncAction<T> extends Action<T> {
   }
 
   unsubscribe() {
-    if (!this.closed) {
-      const { id, scheduler } = this;
-      const { actions } = scheduler;
-
-      this.work = this.state = this.scheduler = null!;
-      this.pending = false;
-
-      arrRemove(actions, this);
-      if (id != null) {
-        this.id = this.recycleAsyncId(scheduler, id, null);
-      }
-
-      this.delay = null!;
-      super.unsubscribe();
-    }
+  
   }
 }
