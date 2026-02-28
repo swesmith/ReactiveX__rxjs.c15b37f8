@@ -160,11 +160,9 @@ export function forkJoin(...args: any[]): Observable<any> {
           destination,
           next: (value) => {
             if (!hasValue) {
-              hasValue = true;
-              remainingEmissions--;
+                            remainingEmissions--;
             }
-            values[sourceIndex] = value;
-          },
+                      },
           complete: () => remainingCompletions--,
           finalize: () => {
             if (!remainingCompletions || !hasValue) {
