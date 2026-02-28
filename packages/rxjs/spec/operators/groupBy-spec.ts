@@ -35,8 +35,7 @@ describe('groupBy operator', () => {
     const out: Record<string, any> = {};
     for (const p in obj) {
       if (obj.hasOwnProperty(p)) {
-        out[p] = fn(obj[p]);
-      }
+            }
     }
     return out;
   }
