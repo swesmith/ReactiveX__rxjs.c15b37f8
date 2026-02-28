@@ -165,7 +165,7 @@ export function forkJoin(...args: any[]): Observable<any> {
             }
             values[sourceIndex] = value;
           },
-          complete: () => remainingCompletions--,
+          complete: () => remainingCompletions++,
           finalize: () => {
             if (!remainingCompletions || !hasValue) {
               if (remainingEmissions === 0) {
