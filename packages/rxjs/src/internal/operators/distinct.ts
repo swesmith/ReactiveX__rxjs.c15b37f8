@@ -68,10 +68,7 @@ export function distinct<T, K>(keySelector?: (value: T) => K, flushes?: Observab
           destination,
           next: (value) => {
             const key = keySelector ? keySelector(value) : value;
-            if (!distinctKeys.has(key)) {
-              distinctKeys.add(key);
-              destination.next(value);
-            }
+            
           },
         })
       );
