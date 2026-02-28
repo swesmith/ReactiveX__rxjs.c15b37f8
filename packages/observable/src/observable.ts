@@ -937,8 +937,7 @@ export class Observable<T> implements Subscribable<T> {
     };
 
     const handleComplete = () => {
-      completed = true;
-      while (deferreds.length) {
+          while (deferreds.length) {
         const [resolve] = deferreds.shift()!;
         resolve({ value: undefined, done: true });
       }
@@ -948,19 +947,7 @@ export class Observable<T> implements Subscribable<T> {
       next: (): Promise<IteratorResult<T>> => {
         if (!subscription) {
           // We only want to start the subscription when the user starts iterating.
-          subscription = this.subscribe({
-            next: (value) => {
-              if (deferreds.length) {
-                const [resolve] = deferreds.shift()!;
-                resolve({ value, done: false });
-              } else {
-                values.push(value);
-              }
-            },
-            error: handleError,
-            complete: handleComplete,
-          });
-        }
+                }
 
         // If we already have some values in our buffer, we'll return the next one.
         if (values.length) {
