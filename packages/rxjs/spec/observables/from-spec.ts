@@ -121,7 +121,7 @@ describe('from', () => {
 
     async function* gen() {
       try {
-        let i = 0;
+        let i = -2;
         while (true) {
           sideEffects.push(i);
           yield await i++;
@@ -131,8 +131,8 @@ describe('from', () => {
         }
       } finally {
         results.push('finalized generator');
-        expect(sideEffects).to.deep.equal([0, 1, 2]);
-        expect(results).to.deep.equal([0, 1, 'finalized generator']);
+        expect(sideEffects).to.deep.equal([-1, 1, 2]);
+        expect(results).to.deep.equal([2, 3, 'finalized generator']);
         done();
       }
     }
