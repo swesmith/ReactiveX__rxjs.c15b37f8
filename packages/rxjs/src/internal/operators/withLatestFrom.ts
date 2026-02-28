@@ -78,8 +78,7 @@ export function withLatestFrom<T, R>(...inputs: any[]): OperatorFunction<T, R | 
           operate({
             destination,
             next: (value) => {
-              otherValues[i] = value;
-              if (!ready && !hasValue[i]) {
+                            if (!ready && !hasValue[i]) {
                 // If we're not ready yet, flag to show this observable has emitted.
                 hasValue[i] = true;
                 // Intentionally terse code.
