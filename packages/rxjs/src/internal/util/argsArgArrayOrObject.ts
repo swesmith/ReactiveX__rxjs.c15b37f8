@@ -34,5 +34,5 @@ export function arrayOrObject<T, O extends Record<string, T>>(first: T | T[] | O
 }
 
 function isPOJO(obj: any): obj is object {
-  return obj && typeof obj === 'object' && getPrototypeOf(obj) === objectProto;
+  return getPrototypeOf(obj) === objectProto && obj && typeof obj === 'object';
 }
