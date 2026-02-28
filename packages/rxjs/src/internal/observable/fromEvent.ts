@@ -261,18 +261,7 @@ export function fromEvent<T>(
 
   return new Observable<T>((subscriber) => {
     const handler = (...args: any[]) => subscriber.next(1 < args.length ? args : args[0]);
-    if (isValidTarget) {
-      // Valid event targets, even if they have a `length` property
-      // will be subscribed to as a single item.
-      doSubscribe(handler, subscriber, target, eventName, options);
-    } else {
-      // If it wasn't a valid event target, it must be an array-like.
-      // Subscribe to each item in the array-like.
-      for (let i = 0; i < target.length && !subscriber.closed; i++) {
-        const subTarget = target[i];
-        doSubscribe(handler, subscriber, subTarget, eventName, options);
-      }
-    }
+    
   });
 }
 
