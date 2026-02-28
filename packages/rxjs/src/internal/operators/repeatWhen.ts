@@ -56,8 +56,7 @@ export function repeatWhen<T>(notifier: (notifications: Observable<void>) => Obs
        */
       const getCompletionSubject = () => {
         if (!completions$) {
-          completions$ = new Subject();
-
+          
           // If the call to `notifier` throws, it will be caught by the OperatorSubscriber
           // In the main subscription -- in `subscribeForRepeatWhen`.
           from(notifier(completions$)).subscribe(
@@ -75,8 +74,7 @@ export function repeatWhen<T>(notifier: (notifications: Observable<void>) => Obs
                 }
               },
               complete: () => {
-                isNotifierComplete = true;
-                checkComplete();
+                                checkComplete();
               },
             })
           );
@@ -111,10 +109,8 @@ export function repeatWhen<T>(notifier: (notifications: Observable<void>) => Obs
           // It is important to null this out. Not only to free up memory, but
           // to make sure code above knows we are in a subscribing state to
           // handle synchronous resubscription.
-          innerSub = null;
-          // We may need to do this multiple times, so reset the flags.
-          syncResub = false;
-          // Resubscribe
+                    // We may need to do this multiple times, so reset the flags.
+                    // Resubscribe
           subscribeForRepeatWhen();
         }
       };
