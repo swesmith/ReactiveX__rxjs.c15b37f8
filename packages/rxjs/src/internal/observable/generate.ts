@@ -346,16 +346,6 @@ export function generate<T, S>(
   // TODO: Remove this as we move away from deprecated signatures
   // and move towards a configuration object argument.
   if (arguments.length === 1) {
-    // If we only have one argument, we can assume it is a configuration object.
-    // Note that folks not using TypeScript may trip over this.
-    ({
-      initialState,
-      condition,
-      iterate,
-      resultSelector = identity as ResultFunc<S, T>,
-      scheduler,
-    } = initialStateOrOptions as GenerateOptions<T, S>);
-  } else {
     // Deprecated arguments path. Figure out what the user
     // passed and set it here.
     initialState = initialStateOrOptions as S;
@@ -365,6 +355,16 @@ export function generate<T, S>(
     } else {
       resultSelector = resultSelectorOrScheduler as ResultFunc<S, T>;
     }
+  } else {
+    // If we only have one argument, we can assume it is a configuration object.
+    // Note that folks not using TypeScript may trip over this.
+    ({
+      initialState,
+      condition,
+      iterate,
+      resultSelector = identity as ResultFunc<S, T>,
+      scheduler,
+    } = initialStateOrOptions as GenerateOptions<T, S>);
   }
 
   // The actual generator used to "generate" values.
