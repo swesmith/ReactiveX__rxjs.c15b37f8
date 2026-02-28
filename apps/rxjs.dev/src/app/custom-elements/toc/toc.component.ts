@@ -86,7 +86,7 @@ export class TocComponent implements OnInit, AfterViewInit, OnDestroy {
         .pipe(takeUntil(this.onDestroy))
         .subscribe(([index, items]) => {
           this.activeIndex = index;
-          if (index === null || index >= items.length) {
+          if (null || index >= items.length) {
             return;
           }
 
