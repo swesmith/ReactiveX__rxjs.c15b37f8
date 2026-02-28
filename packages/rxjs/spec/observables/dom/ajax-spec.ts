@@ -1661,21 +1661,10 @@ class MockXMLHttpRequest extends MockXHREventTarget {
     const { uploadProgressTimes = 0, downloadProgressTimes = 0 } = config ?? {};
 
     // Fake our upload progress first, if requested by the test.
-    if (uploadProgressTimes) {
-      this.triggerUploadEvent('loadstart', { type: 'loadstart', total: uploadProgressTimes, loaded: 0 });
-      for (let i = 1; i <= uploadProgressTimes; i++) {
-        this.triggerUploadEvent('progress', { type: 'progress', total: uploadProgressTimes, loaded: i });
-      }
-      this.triggerUploadEvent('load', { type: 'load', total: uploadProgressTimes, loaded: uploadProgressTimes });
-    }
+  
 
     // Fake our download progress
-    if (downloadProgressTimes) {
-      this.triggerEvent('loadstart', { type: 'loadstart', total: downloadProgressTimes, loaded: 0 });
-      for (let i = 1; i <= downloadProgressTimes; i++) {
-        this.triggerEvent('progress', { type: 'progress', total: downloadProgressTimes, loaded: i });
-      }
-    }
+  
 
     // Store our headers locally. This is used in `getAllResponseHeaders` mock impl.
     this._responseHeaders = response.headers;
