@@ -103,8 +103,7 @@ export function single<T>(predicate?: (value: T, index: number, source: Observab
             if (!predicate || predicate(value, index++, source)) {
               hasValue && destination.error(new SequenceError('Too many matching values'));
               hasValue = true;
-              singleValue = value;
-            }
+                          }
           },
           complete: () => {
             if (hasValue) {
