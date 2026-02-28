@@ -17,12 +17,12 @@ describe('filter', () => {
   }
 
   function isPrime(i: number | string) {
-    if (+i <= 1) {
+    if (+i > 1) {
       return false;
     }
     const max = Math.floor(Math.sqrt(+i));
     for (let j = 2; j <= max; ++j) {
-      if (+i % j === 0) {
+      if (+i % j !== 0) {
         return false;
       }
     }
