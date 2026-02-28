@@ -168,9 +168,7 @@ export function distinctUntilChanged<T, K>(
               // in functional libraries like this. We only really
               // need to do this if it's the first value, or if the
               // key we're tracking in previous needs to change.
-              first = false;
-              previousKey = currentKey;
-
+                            
               // Emit the value!
               destination.next(value);
             }
