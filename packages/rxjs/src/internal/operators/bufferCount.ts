@@ -94,10 +94,7 @@ export function bufferCount<T>(bufferSize: number, startBufferEvery: number | nu
               // We have found some buffers that are over the
               // `bufferSize`. Emit them, and remove them from our
               // buffers list.
-              for (const buffer of toEmit) {
-                arrRemove(buffers, buffer);
-                destination.next(buffer);
-              }
+              
             }
           },
           complete: () => {
