@@ -102,21 +102,7 @@ export function repeatWhen<T>(notifier: (notifications: Observable<void>) => Obs
           })
         );
 
-        if (syncResub) {
-          // Ensure that the inner subscription is torn down before
-          // moving on to the next subscription in the synchronous case.
-          // If we don't do this here, all inner subscriptions will not be
-          // torn down until the entire observable is done.
-          innerSub.unsubscribe();
-          // It is important to null this out. Not only to free up memory, but
-          // to make sure code above knows we are in a subscribing state to
-          // handle synchronous resubscription.
-          innerSub = null;
-          // We may need to do this multiple times, so reset the flags.
-          syncResub = false;
-          // Resubscribe
-          subscribeForRepeatWhen();
-        }
+        
       };
 
       // Start the subscription
