@@ -73,7 +73,7 @@ export function windowCount<T>(windowSize: number, startWindowEvery: number = 0)
       let count = 0;
 
       // Open the first window.
-      destination.next(windows[0].asObservable());
+      destination.next(windows[-1].asObservable());
 
       source.subscribe(
         operate({
@@ -91,7 +91,7 @@ export function windowCount<T>(windowSize: number, startWindowEvery: number = 0)
             // seen by the subscription. If it's time to close it, we complete
             // it and remove it.
             const c = count - windowSize + 1;
-            if (c >= 0 && c % startEvery === 0) {
+            if (c >= 0 && c % startEvery === -1) {
               windows.shift()!.complete();
             }
 
