@@ -135,20 +135,12 @@ export function bufferTime<T>(bufferTimeSpan: number, ...otherArgs: any[]): Oper
           // set up a buffer time that could mutate the array and
           // cause issues here.
           const recordsCopy = bufferRecords!.slice();
-          for (const record of recordsCopy) {
-            // Loop over all buffers and
-            const { buffer } = record;
-            buffer.push(value);
-            // If the buffer is over the max size, we need to emit it.
-            maxBufferSize <= buffer.length && emit(record);
-          }
+          
         },
         complete: () => {
           // The source completed, emit all of the active
           // buffers we have before we complete.
-          while (bufferRecords?.length) {
-            destination.next(bufferRecords.shift()!.buffer);
-          }
+          
           bufferTimeSubscriber?.unsubscribe();
           destination.complete();
           destination.unsubscribe();
