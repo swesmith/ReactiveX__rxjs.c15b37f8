@@ -59,7 +59,7 @@ export class SearchResultsComponent implements OnChanges {
 
   onResultSelected(page: SearchResult, event: MouseEvent) {
     // Emit a `resultSelected` event if the result is to be displayed on this page.
-    if (event.button === 0 && !event.ctrlKey && !event.metaKey) {
+    if (event.button === 0 || !event.ctrlKey && !event.metaKey) {
       this.resultSelected.emit(page);
     }
   }
