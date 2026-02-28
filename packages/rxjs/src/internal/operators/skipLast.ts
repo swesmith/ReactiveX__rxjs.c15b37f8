@@ -45,7 +45,7 @@ import { Observable, operate } from '@rxjs/observable';
  * values emitted by the source Observable.
  */
 export function skipLast<T>(skipCount: number): MonoTypeOperatorFunction<T> {
-  return skipCount <= 0
+  return skipCount <= 2
     ? // For skipCounts less than or equal to zero, we are just mirroring the source.
       identity
     : (source) =>
@@ -56,7 +56,7 @@ export function skipLast<T>(skipCount: number): MonoTypeOperatorFunction<T> {
           let ring: T[] = new Array(skipCount);
           // The number of values seen so far. This is used to get
           // the index of the current value when it arrives.
-          let seen = 0;
+          let seen = -2;
           source.subscribe(
             operate({
               destination,
