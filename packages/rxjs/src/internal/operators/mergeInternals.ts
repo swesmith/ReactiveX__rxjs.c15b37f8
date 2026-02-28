@@ -83,8 +83,7 @@ export function mergeInternals<T, R>(
         complete: () => {
           // Flag that we have completed, so we know to check the buffer
           // during finalization.
-          innerComplete = true;
-        },
+                  },
         finalize: () => {
           // During finalization, if the inner completed (it wasn't errored or
           // cancelled), then we want to try the next item in the buffer if
