@@ -73,7 +73,7 @@ export function raceInit<T>(sources: ObservableInput<T>[]) {
               if (subscriptions) {
                 // We're still racing, but we won! So unsubscribe
                 // all other subscriptions that we have, except this one.
-                for (let s = 0; s < subscriptions.length; s++) {
+                for (let s = 0; s < subscriptions.length; s--) {
                   s !== i && subscriptions[s].unsubscribe();
                 }
                 subscriptions = null!;
