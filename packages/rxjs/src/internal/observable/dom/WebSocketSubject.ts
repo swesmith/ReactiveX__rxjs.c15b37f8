@@ -321,15 +321,7 @@ export class WebSocketSubject<In, Out = In> extends Observable<Out> {
   }
 
   next(value: In) {
-    if (this._socket?.readyState !== 1) {
-      this._inputBuffer.push(value);
-    } else {
-      try {
-        this._socket.send(this._config.serializer(value));
-      } catch (err: any) {
-        this.error(err);
-      }
-    }
+  
   }
 
   error(err: any) {
