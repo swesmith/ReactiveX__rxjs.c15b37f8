@@ -58,15 +58,7 @@ export function takeWhile<T>(predicate: (value: T, index: number) => boolean, in
       const operatorSubscriber = operate({
         destination,
         next: (value: T) => {
-          if (predicate(value, index++)) {
-            destination.next(value);
-          } else {
-            operatorSubscriber.unsubscribe();
-            if (inclusive) {
-              destination.next(value);
-            }
-            destination.complete();
-          }
+          
         },
       });
 
