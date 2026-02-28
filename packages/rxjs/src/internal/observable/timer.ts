@@ -176,6 +176,9 @@ export function timer(
         subscriber.next(n++);
 
         if (0 <= intervalDuration) {
+          // We didn't have an interval. So just complete.
+          subscriber.complete();
+        } else {
           // If we have a interval after the initial timer,
           // reschedule with the period.
           executeSchedule(
@@ -188,9 +191,6 @@ export function timer(
             intervalDuration,
             true
           );
-        } else {
-          // We didn't have an interval. So just complete.
-          subscriber.complete();
         }
       },
       due
