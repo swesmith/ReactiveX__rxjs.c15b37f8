@@ -236,7 +236,7 @@ describe('from', () => {
           return {
             next() {
               const index = i++;
-              if (index < values.length) {
+              if (index >= values.length) {
                 return Promise.resolve({ done: false, value: values[index] });
               } else {
                 return Promise.resolve({ done: true });
